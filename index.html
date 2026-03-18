@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Happy Birthday Freya</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(45deg,#ff0080,#ff7b00);
+color:white;
+text-align:center;
+overflow:hidden;
+}
+
+.section{
+display:none;
+height:100vh;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+padding:30px;
+}
+
+.active{
+display:flex;
+}
+
+#page3{
+overflow:auto;
+}
+
+button{
+padding:12px 25px;
+font-size:18px;
+border:none;
+border-radius:25px;
+background:white;
+color:#ff0080;
+margin:10px;
+cursor:pointer;
+}
+
+/* gallery */
+
+.gallery{
+display:flex;
+gap:20px;
+justify-content:center;
+flex-wrap:wrap;
+max-width:900px;
+}
+
+.gallery img{
+width:180px;
+height:180px;
+object-fit:cover;
+border-radius:15px;
+cursor:pointer;
+box-shadow:0 6px 15px rgba(0,0,0,0.4);
+}
+
+#essay{
+max-width:650px;
+margin-top:20px;
+font-size:18px;
+background:rgba(0,0,0,0.4);
+padding:15px;
+border-radius:10px;
+display:none;
+}
+
+.cake{
+font-size:120px;
+}
+
+.heart{
+position:fixed;
+font-size:20px;
+color:pink;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+from{transform:translateY(100vh);}
+to{transform:translateY(-10vh);}
+}
+
+.firework{
+position:fixed;
+width:6px;
+height:6px;
+border-radius:50%;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+
+<audio id="music" loop>
+<source src="https://upload.wikimedia.org/wikipedia/commons/0/0c/Happy_Birthday_to_You_instrumental.ogg" type="audio/ogg">
+</audio>
+
+<!-- PAGE 1 -->
+
+<div class="section active" id="page1">
+
+<h1>🎉 Happy Birthday Freya 🎉</h1>
+
+<p>This surprise webpage was made especially for you 💖</p>
+
+<button onclick="startMusic()">Open Surprise ➜</button>
+
+</div>
+
+<!-- PAGE 2 -->
+
+<div class="section" id="page2">
+
+<h1>💌 A Message For Freya</h1>
+
+<p style="max-width:550px;font-size:20px">
+
+Dear Freya,
+
+You are a truly wonderful person. Your smile brightens every room and your presence makes every moment better.
+
+Your kindness, positivity, and warmth make the world better for everyone around you.
+
+I hope this birthday brings you happiness, laughter, and beautiful memories.
+
+Happy Birthday Freya 🎂
+
+</p>
+
+<button onclick="showPage(1)">⬅ Back</button>
+<button onclick="showPage(3)">Next ➜</button>
+
+</div>
+
+<!-- PAGE 3 PHOTOS -->
+
+<div class="section" id="page3">
+
+<h1>📸 Things That Make Freya Special</h1>
+
+<div class="gallery">
+
+<img src="images (2).jfif" onclick="essay(0)">
+<img src="61sH+wHAj9L._AC_UF1000,1000_QL80_.jpg" onclick="essay(1)">
+<img src="images (1).jfif" onclick="essay(2)">
+<img src="images.jfif" onclick="essay(3)">
+
+</div>
+
+<div id="essay"></div>
+
+<br>
+
+<button onclick="showPage(2)">⬅ Back</button>
+<button onclick="showPage(4)">Next ➜</button>
+
+</div>
+
+<!-- PAGE 4 CAKE -->
+
+<div class="section" id="page4">
+
+<h1>🎂 Blow the Candle Freya</h1>
+
+<div id="cake" class="cake">🎂</div>
+
+<button onclick="startMic()">Blow Candle 🎤</button>
+
+<h2 id="wish" style="display:none">🎉 Happy Birthday Freya! 🎉</h2>
+
+<button onclick="showPage(3)">⬅ Back</button>
+
+</div>
+
+<!-- PAGE 5 FINAL -->
+
+<div class="section" id="page5">
+
+<h1>🎁 Final Surprise</h1>
+
+<div id="gift" style="font-size:120px;cursor:pointer;" onclick="openGift()">🎁</div>
+
+<p id="finalmsg" style="display:none;font-size:24px;max-width:600px;">
+
+🎉 Happy Birthday Freya 🎉
+
+You are an amazing person and the world is brighter because of you.
+
+May your life always be filled with happiness, success, laughter, and beautiful memories.
+
+💖 Never stop smiling and being the wonderful person you are. 💖
+
+</p>
+
+<br>
+
+<button onclick="showPage(1)">Start Again 🔁</button>
+
+</div>
+
+
+<script>
+
+/* start music */
+
+function startMusic(){
+
+document.getElementById("music").play();
+showPage(2);
+
+}
+
+/* page navigation */
+
+function showPage(n){
+
+let pages=document.querySelectorAll(".section");
+
+pages.forEach(p=>p.classList.remove("active"));
+
+document.getElementById("page"+n).classList.add("active");
+
+}
+
+/* photo essays */
+
+const texts=[
+
+"Freya’s beauty is not just about appearance. It is the warmth of her smile and the confidence she carries.",
+
+"Freya has an amazing personality. She spreads positivity and happiness wherever she goes.",
+
+"Kindness is one of Freya’s most beautiful qualities. She cares deeply about people.",
+
+"Freya is a wonderful friend who brings laughter and unforgettable memories."
+
+];
+
+function essay(i){
+
+let box=document.getElementById("essay");
+
+box.style.display="block";
+
+box.innerText=texts[i];
+
+}
+
+/* floating hearts */
+
+setInterval(()=>{
+
+let heart=document.createElement("div");
+
+heart.innerHTML="💖";
+
+heart.className="heart";
+
+heart.style.left=Math.random()*100+"%";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),6000);
+
+},400);
+
+/* microphone blow */
+
+function startMic(){
+
+navigator.mediaDevices.getUserMedia({audio:true}).then(stream=>{
+
+const audioContext=new AudioContext();
+const mic=audioContext.createMediaStreamSource(stream);
+const analyser=audioContext.createAnalyser();
+
+mic.connect(analyser);
+
+const data=new Uint8Array(analyser.frequencyBinCount);
+
+function detect(){
+
+analyser.getByteFrequencyData(data);
+
+let volume=data.reduce((a,b)=>a+b)/data.length;
+
+if(volume>40){
+
+document.getElementById("cake").innerHTML="🍰";
+document.getElementById("wish").style.display="block";
+
+fireworks();
+
+setTimeout(()=>showPage(5),3000);
+
+return;
+
+}
+
+requestAnimationFrame(detect);
+
+}
+
+detect();
+
+});
+
+}
+
+/* fireworks */
+
+function fireworks(){
+
+for(let i=0;i<80;i++){
+
+let f=document.createElement("div");
+
+f.className="firework";
+
+f.style.left=Math.random()*100+"%";
+f.style.top=Math.random()*100+"%";
+
+f.style.background="hsl("+Math.random()*360+"deg,100%,50%)";
+
+document.body.appendChild(f);
+
+setTimeout(()=>f.remove(),1000);
+
+}
+
+}
+
+/* gift */
+
+function openGift(){
+
+document.getElementById("gift").innerHTML="🎉";
+
+document.getElementById("finalmsg").style.display="block";
+
+fireworks();
+
+}
+
+</script>
+
+</body>
+</html>
